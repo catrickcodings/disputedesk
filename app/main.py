@@ -6,10 +6,9 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, status
 from pydantic import BaseModel, Field
 
-from app import db
-from app.agent import run_agent
+from app import db, tracing
+from app.agent import triage as run_triage
 from app.config import get_settings
-from app.guardrails import run_guardrails
 from app.schemas import CaseStatus, Complaint
 from app.tools import get_transactions
 
@@ -18,6 +17,7 @@ from app.tools import get_transactions
 async def lifespan(app: FastAPI):
     db.init_db()
     yield
+    tracing.flush()  # send any buffered traces before the server stops
 
 
 app = FastAPI(title="DisputeDesk", version="0.1.0", lifespan=lifespan)
@@ -57,8 +57,8 @@ def triage(complaint: Complaint):
     if not get_transactions(complaint.customer_id, days=3650):
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"Unknown customer {complaint.customer_id}")
 
-    result = run_agent(complaint)
-    guard = run_guardrails(complaint, result.classification, result.draft)
+    t = run_triage(complaint)
+    result, guard = t.agent, t.guardrails
     case_status = CaseStatus.ESCALATED if guard.escalate else CaseStatus.PENDING_REVIEW
 
     case_id = db.create_case(
@@ -67,7 +67,8 @@ def triage(complaint: Complaint):
         classification=result.classification.model_dump(mode="json"),
         draft=result.draft.model_dump(mode="json"),
         guardrails={"escalate": guard.escalate, "reasons": guard.reasons,
-                    "iterations": result.iterations, "stopped_reason": result.stopped_reason},
+                    "iterations": result.iterations, "stopped_reason": result.stopped_reason,
+                    "trace_url": t.trace_url},
         steps=result.steps,
         status=case_status.value,
     )

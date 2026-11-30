@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from app.rag import all_chunk_ids, load_all_chunks
 from app.schemas import Category, Classification, Complaint, DraftReply
 from app.tools import get_transactions, transaction_exists
+from app.tracing import observe, update_span
 
 AMOUNT = re.compile(r"£\s?(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)")
 
@@ -63,6 +64,8 @@ def check_mandatory_escalation(classification: Classification) -> list[str]:
     return reasons
 
 
+# capture_input=False: the Complaint holds the RAW (unredacted) text.
+@observe(name="guardrails", as_type="guardrail", capture_input=False, capture_output=False)
 def run_guardrails(complaint: Complaint, classification: Classification,
                    draft: DraftReply) -> GuardrailResult:
     reasons = (
@@ -73,4 +76,6 @@ def run_guardrails(complaint: Complaint, classification: Classification,
     )
     if draft.should_escalate:
         reasons = [f"Agent: {r}" for r in draft.escalation_reasons] + reasons
+    update_span(input={"citations": [c.source_id for c in draft.citations]},
+                output={"escalate": bool(reasons), "reasons": reasons})
     return GuardrailResult(escalate=bool(reasons), reasons=reasons)

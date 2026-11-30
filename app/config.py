@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     # Used later (Step 11 Langfuse, Step 13 API protection). Optional for now.
     langfuse_public_key: str | None = None
     langfuse_secret_key: SecretStr | None = None
+    langfuse_host: str = "https://cloud.langfuse.com"
     app_api_key: SecretStr | None = None
 
 

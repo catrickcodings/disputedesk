@@ -2,6 +2,7 @@
 
 from app import llm
 from app.schemas import Classification
+from app.tracing import observe
 
 SYSTEM_PROMPT = """\
 You are a complaints triage analyst at a UK bank. You read one customer complaint about a \
@@ -35,5 +36,6 @@ merchant="Urban Threads"
 """
 
 
+@observe(name="classify", as_type="chain")
 def classify(redacted_text: str) -> Classification:
     return llm.parse(SYSTEM_PROMPT, f"Complaint:\n{redacted_text}", Classification)

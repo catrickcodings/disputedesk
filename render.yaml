@@ -1,0 +1,14 @@
+# Render "Blueprint": New + > Blueprint > pick this repo. Builds the Dockerfile and runs it.
+services:
+  - type: web
+    name: disputedesk-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false          # you paste it in the Render dashboard; never stored in git
+      - key: APP_API_KEY
+        generateValue: true  # Render creates a random key; copy it into the Streamlit secrets
+      - key: MAX_AGENT_ITERS
+        value: "5"

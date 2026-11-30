@@ -12,3 +12,4 @@ ignore = ["B008", "UP042"]  # B008: FastAPI Depends()/Query() style. UP042: we k
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/*" = ["E402"]  # scripts add the project root to sys.path before importing app
+"ui/*" = ["E501"]  # long inline HTML/CSS strings in the Streamlit UI

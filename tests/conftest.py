@@ -1,4 +1,5 @@
 import shutil
+import sqlite3
 from pathlib import Path
 
 import pytest
@@ -6,11 +7,27 @@ import pytest
 from app.schemas import Citation, Classification, DraftReply
 
 
+@pytest.fixture(autouse=True)
+def no_tracing(monkeypatch):
+    """Tests never send traces, even if your .env has Langfuse keys."""
+    from app import llm, tracing
+
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "")
+    tracing.langfuse_client.cache_clear()
+    llm.get_client.cache_clear()
+    yield
+    tracing.langfuse_client.cache_clear()
+    llm.get_client.cache_clear()
+
+
 @pytest.fixture
 def temp_db(tmp_path, monkeypatch):
     """A private copy of the synthetic DB, so API tests never touch the real one."""
     db = tmp_path / "test.db"
     shutil.copy(Path("data/disputedesk.db"), db)
+    with sqlite3.connect(db) as conn:  # start with no cases, whatever the real DB contains
+        conn.executescript("DROP TABLE IF EXISTS audit_log; DROP TABLE IF EXISTS cases;")
     monkeypatch.setenv("DB_PATH", str(db))
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-not-used")
     monkeypatch.setenv("APP_API_KEY", "")  # overrides .env: auth off in tests
@@ -20,7 +37,7 @@ def temp_db(tmp_path, monkeypatch):
 @pytest.fixture
 def fake_agent(monkeypatch):
     """Replace the real agent (which calls OpenAI) with a canned answer. No network, no cost."""
-    from app import agent, main
+    from app import agent
 
     def _fake(complaint, verbose=False):
         return agent.AgentResult(
@@ -38,5 +55,7 @@ def fake_agent(monkeypatch):
             iterations=2,
         )
 
-    monkeypatch.setattr(main, "run_agent", _fake)
+    # triage() looks up run_agent at call time, so patching the module attribute works;
+    # redaction and the REAL guardrails still run.
+    monkeypatch.setattr(agent, "run_agent", _fake)
     return _fake

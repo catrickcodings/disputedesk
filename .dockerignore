@@ -1,0 +1,15 @@
+# Never ship secrets or local state into the image
+.env
+.env.*
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/disputedesk.db
+data/chroma/
+data/raw/
+tests/
+evals/
+ui/

@@ -1,11 +1,13 @@
 """Thin wrapper around the OpenAI client: one place for model choice, temperature and usage tracking."""
 
+import threading
 from functools import lru_cache
 from typing import TypeVar
 
 from openai import OpenAI
 from pydantic import BaseModel
 
+from app import tracing
 from app.config import get_settings
 
 T = TypeVar("T", bound=BaseModel)
@@ -19,12 +21,14 @@ class Usage:
 
     prompt_tokens = 0
     completion_tokens = 0
+    _lock = threading.Lock()  # evals run complaints in parallel threads
 
     @classmethod
     def add(cls, usage) -> None:
         if usage:
-            cls.prompt_tokens += usage.prompt_tokens
-            cls.completion_tokens += usage.completion_tokens
+            with cls._lock:
+                cls.prompt_tokens += usage.prompt_tokens
+                cls.completion_tokens += usage.completion_tokens
 
     @classmethod
     def reset(cls) -> None:
@@ -38,7 +42,8 @@ class Usage:
 @lru_cache
 def get_client() -> OpenAI:
     s = get_settings()
-    return OpenAI(api_key=s.openai_api_key.get_secret_value(), timeout=30, max_retries=2)
+    client_cls = tracing.openai_class()  # Langfuse-wrapped when tracing is on
+    return client_cls(api_key=s.openai_api_key.get_secret_value(), timeout=30, max_retries=2)
 
 
 def parse(system: str, user: str, schema: type[T]) -> T:

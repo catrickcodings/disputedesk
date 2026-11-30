@@ -8,13 +8,15 @@ import time
 from dataclasses import dataclass, field
 from datetime import date
 
-from app import llm
+from app import llm, tracing
 from app.classifier import classify
 from app.config import get_settings
+from app.guardrails import GuardrailResult, run_guardrails
 from app.rag import search_policy
 from app.redact import redact
 from app.schemas import Classification, Complaint, DraftReply
 from app.tools import TOOL_SCHEMAS, check_chargeback_eligibility, get_transactions
+from app.tracing import observe
 
 TIME_BUDGET_SECONDS = 60
 
@@ -58,16 +60,25 @@ class AgentResult:
 
 
 def _tool_registry(customer_id: str) -> dict:
-    """Map tool name -> python function. customer_id is bound here, not chosen by the LLM."""
+    """Map tool name -> python function. customer_id is bound here, not chosen by the LLM.
+    Each tool is wrapped so it shows up as its own span in the Langfuse trace."""
+
+    @observe(name="get_transactions", as_type="tool")
+    def _get_transactions(merchant=None, days=None):
+        return get_transactions(customer_id, merchant, days or 365)
+
+    @observe(name="search_policy", as_type="retriever")
+    def _search_policy(query):
+        return search_policy(query, k=4)
+
+    @observe(name="check_chargeback_eligibility", as_type="tool")
+    def _eligibility(transaction_date, category, expected_delivery_date=None):
+        return check_chargeback_eligibility(transaction_date, category, expected_delivery_date)
+
     return {
-        "get_transactions": lambda merchant=None, days=None: get_transactions(
-            customer_id, merchant, days or 365
-        ),
-        "search_policy": lambda query: search_policy(query, k=4),
-        "check_chargeback_eligibility": lambda transaction_date, category,
-        expected_delivery_date=None: check_chargeback_eligibility(
-            transaction_date, category, expected_delivery_date
-        ),
+        "get_transactions": _get_transactions,
+        "search_policy": _search_policy,
+        "check_chargeback_eligibility": _eligibility,
     }
 
 
@@ -87,6 +98,8 @@ def _print_step(i: int, name: str, args: dict, result) -> None:
     print(f"  [iter {i}] {name}({args}) -> {preview[:160]}{'...' if len(preview) > 160 else ''}")
 
 
+# capture_input=False: the Complaint contains raw PII; we log the redacted text in triage().
+@observe(name="agent", as_type="agent", capture_input=False, capture_output=False)
 def run_agent(complaint: Complaint, verbose: bool = False) -> AgentResult:
     max_iters = get_settings().max_agent_iters
     started = time.monotonic()
@@ -152,3 +165,31 @@ def run_agent(complaint: Complaint, verbose: bool = False) -> AgentResult:
     return AgentResult(redacted, classification,
                        _escalation(f"No answer within {max_iters} agent iterations"),
                        steps, max_iters, "max_iterations")
+
+
+@dataclass
+class TriageResult:
+    agent: AgentResult
+    guardrails: GuardrailResult
+    trace_url: str | None = None
+
+
+@observe(name="triage", capture_input=False, capture_output=False)
+def triage(complaint: Complaint, verbose: bool = False) -> TriageResult:
+    """The full pipeline as ONE trace: redact -> classify -> agent loop -> guardrails."""
+    redacted = redact(complaint.text)
+    with tracing.trace_attributes(trace_name="triage", tags=["disputedesk"],
+                                  metadata={"customer_id": complaint.customer_id}):
+        tracing.update_span(input={"customer_id": complaint.customer_id, "complaint": redacted})
+        result = run_agent(complaint, verbose=verbose)
+        guard = run_guardrails(complaint, result.classification, result.draft)
+        tracing.update_span(output={
+            "category": result.classification.category.value,
+            "is_vulnerable": result.classification.is_vulnerable,
+            "escalate": guard.escalate,
+            "reasons": guard.reasons,
+            "iterations": result.iterations,
+            "reply": result.draft.reply_text,
+        })
+        tracing.score_trace("escalated", float(guard.escalate))
+        return TriageResult(result, guard, tracing.current_trace_url())
