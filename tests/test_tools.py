@@ -69,3 +69,11 @@ def test_get_transactions_only_returns_that_customer():
 
 def test_sql_injection_attempt_returns_nothing():
     assert get_transactions("C025' OR '1'='1") == []
+
+
+def test_agent_cannot_narrow_lookback_below_minimum():
+    """Regression: 'last week' made the model ask for days=7 and miss an 8-day-old payment."""
+    from app.agent import _tool_registry
+
+    rows = _tool_registry("C003")["get_transactions"](merchant="PAYZ*GLOBALSHOP", days=7)
+    assert any(r["id"] == "T00501" for r in rows)

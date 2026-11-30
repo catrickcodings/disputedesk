@@ -53,6 +53,7 @@ Complaint text
 | **Rules in code** | Chargeback eligibility is deterministic and unit-tested; the LLM may not decide it |
 | **Guardrails after the LLM** | The prompt *asks* for good behaviour; the guardrails *verify* it (defence in depth) |
 | **Human in the loop + audit log** | Accountability: who approved what, and when |
+| **Server-side UI calls** (Next.js) | The API key never reaches the browser; the whole console sits behind an access gate |
 
 ## 3. How it works (one complaint)
 
@@ -74,17 +75,18 @@ The customer was wrong: the refund *had* arrived. The classifier labels what the
 
 30 complaints, **labelled by hand**, linked to planted scenarios in the synthetic data (duplicates, out-of-time disputes, refunds already paid, fraud, scams, 7 vulnerable customers, ambiguous cases). Run with `python -m evals.run_evals --tag <name>`.
 
-| Metric | Baseline | Rerun (same code) | Experiment: stricter citation prompt (reverted) |
+| Metric | **Final** | Baseline | Experiment: stricter citation prompt (reverted) |
 |---|---|---|---|
-| Category accuracy | 97% | 97% | 93% |
-| **Vulnerability recall** | **100%** (7/7) | **100%** | 100% |
-| Vulnerability precision | 100% | 100% | 100% |
-| Escalation accuracy | 93% | 93% | 87% |
-| Escalation recall (no risky case missed) | 100% | 100% | 100% |
-| Citation validity | 97% | 97% | 90% |
-| Groundedness (LLM-as-judge, 0–1) | 0.90 | 0.90 | 0.89 |
-| Avg latency | 10.3s | 8.0s | 7.6s |
-| Cost per complaint | $0.0014 | $0.0013 | $0.0012 |
+| Category accuracy (6 classes) | **97%** | 97% | 93% |
+| **Vulnerability recall** | **100%** (7/7, 0 false alarms) | 100% | 100% |
+| Escalation accuracy | **93%** | 93% | 87% |
+| Escalation recall (no risky case missed) | **100%** | 100% | 100% |
+| Citation validity | **100%** | 97% | 90% |
+| Groundedness (LLM-as-judge, 0–1) | **0.93** | 0.90 | 0.89 |
+| Avg latency | **7.3s** | 10.3s | 7.6s |
+| Cost per complaint | **$0.0013** | $0.0014 | $0.0012 |
+
+*Final* = current code (after the look-back fix and tracing). On 30 cases one case is about 3%, so baseline → final differences are within run-to-run noise.
 
 Remaining misses: E014 (an ambiguous "pending or double charge?" case classified as `billing_error`), E005/E027 (over-escalated: a missing policy citation, and an amount only the customer stated), and one invalid citation id per run, which the guardrail catches every time.
 
@@ -141,7 +143,8 @@ cp .env.example .env                       # add your OPENAI_API_KEY
 python scripts/generate_data.py            # 50 customers, ~500 transactions
 python scripts/ingest_policies.py          # chunk + embed policies into Chroma
 uvicorn app.main:app --reload              # API → http://localhost:8000/docs
-streamlit run ui/streamlit_app.py          # UI  → http://localhost:8501
+cd web && cp .env.example .env.local && npm install && npm run dev   # UI → http://localhost:3000
+# (legacy) streamlit run ui/streamlit_app.py
 # optional: LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY in .env to enable tracing
 pytest -q                                  # 115 tests, no OpenAI calls (agent is mocked)
 python -m evals.run_evals --tag baseline   # ~$0.04 for all 30 complaints
@@ -155,5 +158,6 @@ data/       policies/*.md, complaints_eval.json (hand-labelled), planted_cases.j
 scripts/    generate_data.py, ingest_policies.py, load_cfpb.py
 evals/      metrics.py, run_evals.py, results.md, history.md
 tests/      unit + API tests (LLM mocked)
-ui/         streamlit_app.py
+web/        Next.js 16 reviewer console (server-side API key, Server Actions, e2e smoke test)
+ui/         streamlit_app.py (earlier prototype UI)
 ```

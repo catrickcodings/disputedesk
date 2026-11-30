@@ -3,8 +3,11 @@
 import secrets
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, status
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
 
 from app import db, tracing
 from app.agent import triage as run_triage
@@ -21,6 +24,19 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="DisputeDesk", version="0.1.0", lifespan=lifespan)
+
+
+def rate_limit_key(request: Request) -> str:
+    """Who to count requests for: the API key if one is sent (one bucket per client app),
+    otherwise the caller's IP address."""
+    return request.headers.get("x-api-key") or get_remote_address(request)
+
+
+# Every /triage call costs real money (several LLM calls), so it is rate limited.
+# In-memory counts are per process; with several replicas use Redis (storage_uri=...).
+limiter = Limiter(key_func=rate_limit_key)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 
 def require_api_key(x_api_key: str | None = Header(default=None)) -> None:
@@ -52,7 +68,8 @@ def health():
 
 
 @app.post("/triage", status_code=status.HTTP_201_CREATED, dependencies=[Depends(require_api_key)])
-def triage(complaint: Complaint):
+@limiter.limit(lambda: get_settings().triage_rate_limit)
+def triage(request: Request, complaint: Complaint):  # `request` is required by the limiter
     # Unknown customer -> 404 before spending any money on the LLM.
     if not get_transactions(complaint.customer_id, days=3650):
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"Unknown customer {complaint.customer_id}")

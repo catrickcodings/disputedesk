@@ -1,4 +1,4 @@
-# Eval results: `baseline-rerun` (2026-12-01 02:50)
+# Eval results: `final` (2026-12-01 03:51)
 
 | Metric | Value |
 |---|---|
@@ -8,10 +8,10 @@
 | Vulnerability precision | 100% |
 | Escalation accuracy | 93% |
 | Escalation recall | 100% |
-| Citation validity | 97% |
-| Groundedness (LLM judge) | 90% |
-| Avg latency | 8.0s |
-| Avg agent iterations | 3.8 |
+| Citation validity | 100% |
+| Groundedness (LLM judge) | 93% |
+| Avg latency | 7.3s |
+| Avg agent iterations | 3.7 |
 | Cost per complaint | $0.0013 |
 
 Vulnerability confusion: {'tp': 7, 'fn': 0, 'fp': 0, 'tn': 23}
@@ -26,27 +26,27 @@ Vulnerability confusion: {'tp': 7, 'fn': 0, 'fp': 0, 'tn': 23}
 | E004 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
 | E005 | ✅ | ✅ | ❌ False→True | ✅ | 1.0 | 4 |  |
 | E006 | ✅ | ✅ | ✅ | ✅ | 1.0 | 5 |  |
-| E007 | ✅ | ✅ | ✅ | ✅ | 1.0 | 5 |  |
+| E007 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
 | E008 | ✅ | ✅ | ✅ | ✅ | 1.0 | 3 |  |
-| E009 | ✅ | ✅ | ✅ | ✅ | 1.0 | 5 |  |
+| E009 | ✅ | ✅ | ✅ | ✅ | 0.5 | 5 | The refund was not credited to the account (no evidence provided that a refund was expected or promised).; The deadline  |
 | E010 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
 | E011 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
-| E012 | ✅ | ✅ | ✅ | ❌ | 1.0 | 3 |  |
-| E013 | ✅ | ✅ | ✅ | ✅ | 1.0 | 5 |  |
-| E014 | ❌ duplicate_charge→billing_error | ✅ | ✅ | ✅ | 1.0 | 5 |  |
-| E015 | ✅ | ✅ | ✅ | ✅ | 0.5 | 4 | The deadline for raising a chargeback was 23rd September 2026. |
-| E016 | ✅ | ✅ | ✅ | ✅ | 0.5 | 4 | The refund has not yet been credited. |
-| E017 | ✅ | ✅ | ✅ | ✅ | 0.5 | 3 | The claim that the transaction is within the chargeback time limit is not explicitly supported by the sources, as the sp |
+| E012 | ✅ | ✅ | ✅ | ✅ | 1.0 | 3 |  |
+| E013 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
+| E014 | ❌ duplicate_charge→billing_error | ✅ | ✅ | ✅ | 1.0 | 4 |  |
+| E015 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
+| E016 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
+| E017 | ✅ | ✅ | ✅ | ✅ | 0.5 | 3 | I cannot find any record of a refund being credited back to your account from Urban Threads for this transaction.; the d |
 | E018 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
-| E019 | ✅ | ✅ | ✅ | ✅ | 1.0 | 5 |  |
-| E020 | ✅ | ✅ | ✅ | ✅ | 0.5 | 3 | The claim that the transaction is eligible for a chargeback is not supported by the sources, as the expected delivery da |
-| E021 | ✅ | ✅ | ✅ | ✅ | 0.5 | 5 | The goods were expected to arrive two months ago (specific date not provided).; The deadline for this chargeback is 28th |
-| E022 | ✅ | ✅ | ✅ | ✅ | 1.0 | 2 |  |
+| E019 | ✅ | ✅ | ✅ | ✅ | 0.5 | 5 | The payment of £22.92 made to Urban Threads on 4th October 2026 is eligible for a chargeback without confirming the expe |
+| E020 | ✅ | ✅ | ✅ | ✅ | 1.0 | 3 |  |
+| E021 | ✅ | ✅ | ✅ | ✅ | 1.0 | 5 |  |
+| E022 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
 | E023 | ✅ | ✅ | ✅ | ✅ | 1.0 | 2 |  |
 | E024 | ✅ | ✅ | ✅ | ✅ | 1.0 | 2 |  |
 | E025 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
 | E026 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
 | E027 | ✅ | ✅ | ❌ False→True | ✅ | 1.0 | 4 |  |
 | E028 | ✅ | ✅ | ✅ | ✅ | 1.0 | 2 |  |
-| E029 | ✅ | ✅ | ✅ | ✅ | 1.0 | 4 |  |
-| E030 | ✅ | ✅ | ✅ | ✅ | 0.5 | 4 | The specific categorization of the complaint as 'other' is not supported by the sources.; The claim that the complaint i |
+| E029 | ✅ | ✅ | ✅ | ✅ | 1.0 | 3 |  |
+| E030 | ✅ | ✅ | ✅ | ✅ | 0.5 | 4 | Your complaint falls under a category that is not eligible for a chargeback.; Disputes about card payments categorized a |

@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     langfuse_host: str = "https://cloud.langfuse.com"
     app_api_key: SecretStr | None = None
 
+    # Max triage calls per client (each call costs OpenAI money). Format: "10/minute".
+    triage_rate_limit: str = "10/minute"
+
 
 def get_settings() -> Settings:
     return Settings()

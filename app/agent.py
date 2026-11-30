@@ -19,6 +19,7 @@ from app.tools import TOOL_SCHEMAS, check_chargeback_eligibility, get_transactio
 from app.tracing import observe
 
 TIME_BUDGET_SECONDS = 60
+MIN_LOOKBACK_DAYS = 90
 
 SYSTEM_PROMPT = """\
 You are a complaints handler assistant at a UK bank. You draft a reply to a customer's card \
@@ -65,7 +66,9 @@ def _tool_registry(customer_id: str) -> dict:
 
     @observe(name="get_transactions", as_type="tool")
     def _get_transactions(merchant=None, days=None):
-        return get_transactions(customer_id, merchant, days or 365)
+        # Customers' dates are fuzzy ("last week" may be 8+ days ago). Never let the model
+        # narrow the window below MIN_LOOKBACK_DAYS, or it can miss the very payment in question.
+        return get_transactions(customer_id, merchant, max(days or 365, MIN_LOOKBACK_DAYS))
 
     @observe(name="search_policy", as_type="retriever")
     def _search_policy(query):

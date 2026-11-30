@@ -8,6 +8,9 @@ COMPLAINT = {"customer_id": "C025", "text": "FitZone charged me £46.82 twice la
 
 @pytest.fixture
 def client(temp_db, fake_agent):
+    from app.main import limiter
+
+    limiter.reset()  # each test starts with a fresh rate-limit budget
     with TestClient(app) as c:  # `with` runs the lifespan (creates tables)
         yield c
 
@@ -70,3 +73,11 @@ def test_api_key_required_when_configured(client, monkeypatch):
     assert client.get("/cases").status_code == 401
     assert client.get("/cases", headers={"X-API-Key": "secret-123"}).status_code == 200
     assert client.get("/health").status_code == 200  # health stays public
+
+
+def test_triage_is_rate_limited(client, monkeypatch):
+    monkeypatch.setenv("TRIAGE_RATE_LIMIT", "2/minute")
+    assert client.post("/triage", json=COMPLAINT).status_code == 201
+    assert client.post("/triage", json=COMPLAINT).status_code == 201
+    assert client.post("/triage", json=COMPLAINT).status_code == 429  # third call blocked
+    assert client.get("/cases").status_code == 200  # reads are not limited

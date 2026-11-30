@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens. One palette, used everywhere via Tailwind utilities
+   (bg-canvas, text-ink, text-muted, border-line, text-accent ...).
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-canvas: #f7f8fb;
+  --color-ink: #1b1f27;
+  --color-muted: #5d6573;
+  --color-faint: #8a919d;
+  --color-line: rgb(27 31 39 / 0.08);
+  --color-line-strong: rgb(27 31 39 / 0.14);
+  --color-accent: #3b6ef5;
+  --color-accent-deep: #2c58d6;
+  --color-teal: #1fb2c9;
+
+  --color-danger: #d1383d;
+  --color-danger-soft: #fdf1f1;
+  --color-danger-line: #f3caca;
+  --color-warn: #a8701a;
+  --color-warn-soft: #fff7e9;
+  --color-warn-line: #f2dcb2;
+  --color-ok: #1b8a57;
+  --color-ok-soft: #edf8f2;
+  --color-ok-line: #c0e5d1;
+
+  --shadow-soft: 0 1px 2px rgb(27 31 39 / 0.05), 0 12px 32px -14px rgb(27 31 39 / 0.16);
+  --shadow-pill: 0 1px 2px rgb(27 31 39 / 0.06), 0 14px 40px -12px rgb(59 110 245 / 0.28);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* The soft glow behind the hero. Fixed so it stays put while content scrolls. */
+.glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 42% at 50% 36%, rgb(160 196 255 / 0.55), transparent 70%),
+    radial-gradient(ellipse 34% 30% at 68% 28%, rgb(170 228 245 / 0.45), transparent 70%),
+    radial-gradient(ellipse 30% 26% at 30% 60%, rgb(205 196 255 / 0.30), transparent 70%);
+}
+
+/* Frosted card used across the app. */
+@utility card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-line);
+  background: rgb(255 255 255 / 0.78);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+/* Loading skeleton bar. */
+@utility skeleton {
+  border-radius: 0.6rem;
+  background: linear-gradient(90deg, rgb(27 31 39 / 0.05), rgb(27 31 39 / 0.1), rgb(27 31 39 / 0.05));
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Visible, consistent keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
