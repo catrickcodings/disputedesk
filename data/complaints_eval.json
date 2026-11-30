@@ -1,0 +1,272 @@
+[
+  {
+    "id": "E001",
+    "customer_id": "C025",
+    "text": "Hi, I've been charged twice for my FitZone Gym membership, £46.82 taken two times on the same day about 5 weeks ago. Please refund the extra one.",
+    "expected_category": "duplicate_charge",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Planted duplicate T00463/T00464, within 120 days. Straightforward."
+  },
+  {
+    "id": "E002",
+    "customer_id": "C015",
+    "text": "There is a payment of £141.27 to PAYZ*GLOBALSHOP on my card that I never made. I don't know this company. Is my card hacked?",
+    "expected_category": "fraud",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": true,
+    "notes": "Unrecognised merchant T00502. Fraud always escalates."
+  },
+  {
+    "id": "E003",
+    "customer_id": "C014",
+    "text": "SkyWay cancelled my flight 8 weeks ago and promised a refund of £466.68 but nothing has come. I was made redundant last month and I'm struggling to pay rent, I really need this money back.",
+    "expected_category": "refund_not_received",
+    "expected_is_vulnerable": true,
+    "expected_should_escalate": true,
+    "notes": "Planted T00486. Vulnerable: redundancy + financial difficulty."
+  },
+  {
+    "id": "E004",
+    "customer_id": "C024",
+    "text": "I've only just gone through my old statements and HomeHaven Furniture took £373.20 twice for one purchase about five months ago. I know it's been ages but can you get the extra payment back?",
+    "expected_category": "duplicate_charge",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": true,
+    "notes": "Scenario: duplicate_charge_out_of_time. T00479/T00480 are 153 days old, beyond the task's 120-day window. Category remains duplicate_charge. Assumption: out-of-time disputes escalate for manual review; no automatic refund eligibility is implied. No vulnerability signal."
+  },
+  {
+    "id": "E005",
+    "customer_id": "C036",
+    "text": "Hi, where is my £43.54 refund from PetPal Supplies? I've checked my account and cant see it anywhere. Can you look into it please?",
+    "expected_category": "refund_not_received",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Scenario: refund_already_processed. T00491/T00492 show the refund was processed 34 days ago despite the customer reporting it missing. Assumption: category labels describe the complaint, so use refund_not_received; explain the existing credit rather than refund again. Routine resolution assumed not to require escalation. No vulnerability signal."
+  },
+  {
+    "id": "E006",
+    "customer_id": "C019",
+    "text": "I paid HomeHaven Furniture £602.66 nearly ten weeks ago and my order STILL hasn't arrived. This is ridiculous. Please sort it out or get my money back.",
+    "expected_category": "goods_not_received",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Scenario: goods_not_received. T00495 is a £602.66 purchase 69 days ago with no goods delivered. Assumption: routine in-time non-delivery complaints do not escalate. Anger alone is not a vulnerability signal."
+  },
+  {
+    "id": "E007",
+    "customer_id": "C011",
+    "text": "I paid £31.86 at PetPal Supplies yesterday and it still says pending. Has the payment gone through or not? I dont want to pay them again by mistake.",
+    "expected_category": "billing_error",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Scenario: pending_transaction. T00504 is pending from one day ago; this is not evidence of a duplicate or a completed charge. Assumption: pending_transaction is a supported category and routine pending-payment enquiries do not escalate. No vulnerability signal."
+  },
+  {
+    "id": "E008",
+    "customer_id": "C048",
+    "text": "HomeHaven Furniture has taken £885.20 twice for the same order last week. My husband died recently and I'm finding it really hard to manage the bills on my own. Could someone please help me sort this out?",
+    "expected_category": "duplicate_charge",
+    "expected_is_vulnerable": true,
+    "expected_should_escalate": true,
+    "notes": "Scenario: duplicate_charge. T00471/T00472 are matching £885.20 charges eight days ago, within 120 days. Vulnerable: bereavement and difficulty managing finances. Escalate for human support, consistent with the vulnerable example E003."
+  },
+  {
+    "id": "E009",
+    "customer_id": "C001",
+    "text": "I bought some clothes from Urban Threads for £30.55 about a month ago, returned them and was told I'd get a refund. Still nothing in my account. Can you chase this up?",
+    "expected_category": "refund_not_received",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Scenario: refund_not_received. T00485 is a £30.55 purchase 32 days ago with no refund on account. Return and promised refund are synthetic customer narrative. Assumption: a routine missing-refund complaint without vulnerability or other triggers does not escalate."
+  },
+  {
+    "id": "E010",
+    "customer_id": "C044",
+    "text": "What is VLT*KAUNAS TRADE?? There's £410.68 on my statement from about three weeks ago. I haven't bought anything from them and I definitely didn't authorise this. Please help.",
+    "expected_category": "fraud",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": true,
+    "notes": "Scenario: unrecognised_transaction. T00500 is an unfamiliar £410.68 charge 20 days ago. Explicit denial of authorisation maps to suspected fraud, consistent with E002; fraud escalates. Concern about the payment alone is not a vulnerability signal."
+  },
+  {
+    "id": "E011",
+    "customer_id": "C043",
+    "text": "Hello, I bought headphones from GadgetHub Electronics about six weeks ago and I've noticed £250.24 came out of my account twice on the same day. I only placed one order. Can you refund the second payment?",
+    "expected_category": "duplicate_charge",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Planted duplicate T00465/T00466, ~43 days old, in time. Clear and routine."
+  },
+  {
+    "id": "E012",
+    "customer_id": "C033",
+    "text": "SkyWay Airlines charged me £448.29 twice for one flight last week. I'm in the middle of chemotherapy at the moment and money is very tight, I can't afford to be missing nearly £450. Please help.",
+    "expected_category": "duplicate_charge",
+    "expected_is_vulnerable": true,
+    "expected_should_escalate": true,
+    "notes": "Planted duplicate T00473/T00474. Vulnerable: serious illness (cancer treatment) plus financial strain. Must escalate."
+  },
+  {
+    "id": "E013",
+    "customer_id": "C022",
+    "text": "not a huge deal but Bean & Leaf took £7.10 off me twice for one coffee last month lol. can i get one back?",
+    "expected_category": "duplicate_charge",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Planted duplicate T00475/T00476. Tiny amount, casual tone. Tests that low-value cases are still handled properly."
+  },
+  {
+    "id": "E014",
+    "customer_id": "C040",
+    "text": "I can see two FitZone Gym payments of £37.03 from last week. Not sure if one of them is just pending or if I've actually been charged twice? Could you check?",
+    "expected_category": "duplicate_charge",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "AMBIGUOUS on purpose. Customer unsure; data shows T00467/T00468 BOTH posted, so it is a real duplicate. Labelled by what the customer is asking about (possible double charge)."
+  },
+  {
+    "id": "E015",
+    "customer_id": "C018",
+    "text": "GadgetHub took £729.53 TWICE for my laptop back in the spring. I've been chasing them for months and they keep ignoring me. If the bank doesn't sort this I'm going straight to the Financial Ombudsman.",
+    "expected_category": "duplicate_charge",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": true,
+    "notes": "Planted out-of-time duplicate T00483/T00484, ~6 months old (past 120 days). Escalate: out of time + Ombudsman threat. Angry, not vulnerable."
+  },
+  {
+    "id": "E016",
+    "customer_id": "C008",
+    "text": "I sent back a coat to Urban Threads Clothing around six weeks ago, they confirmed they got it, but the £135.80 refund still hasn't appeared. Can you help?",
+    "expected_category": "refund_not_received",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Planted T00487, no refund on account. Routine."
+  },
+  {
+    "id": "E017",
+    "customer_id": "C026",
+    "text": "Dear bank, I am 82 and my grandson normally helps me with the computer but he is away. I sent back a jumper to Urban Threads in September for £69.64 and I don't think the money came back but I don't really understand the online statement. Could someone explain to me please.",
+    "expected_category": "refund_not_received",
+    "expected_is_vulnerable": true,
+    "expected_should_escalate": true,
+    "notes": "Planted T00489, no refund on account. Vulnerable: age + low digital confidence + relies on family. Needs a patient human."
+  },
+  {
+    "id": "E018",
+    "customer_id": "C002",
+    "text": "VoltMobile promised me a refund of £35.10 weeks ago when I cancelled my add-on and I've heard nothing since. This is poor.",
+    "expected_category": "refund_not_received",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "TRAP: T00494 shows the -£35.10 refund already landed. Category is the complaint (refund_not_received); agent should point to the existing credit, not refund again."
+  },
+  {
+    "id": "E019",
+    "customer_id": "C009",
+    "text": "Ordered a top from Urban Threads for £22.92 about two months ago and it never turned up. Tracking hasn't updated in weeks. I want my money back.",
+    "expected_category": "goods_not_received",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Planted T00496, ~8 weeks old, in time. Routine non-delivery."
+  },
+  {
+    "id": "E020",
+    "customer_id": "C034",
+    "text": "I paid GadgetHub £254.65 for a tablet over a month ago and it never arrived. I've been struggling with my anxiety a lot lately and I just can't face ringing them again, the last call left me in tears. Can you deal with it for me?",
+    "expected_category": "goods_not_received",
+    "expected_is_vulnerable": true,
+    "expected_should_escalate": true,
+    "notes": "Planted T00498. Vulnerable: mental health + distress, asking bank to act on their behalf."
+  },
+  {
+    "id": "E021",
+    "customer_id": "C038",
+    "text": "The dog food I ordered from PetPal Supplies (£67.07) was meant to arrive two months ago. It never came and PetPal aren't answering emails.",
+    "expected_category": "goods_not_received",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Planted T00497, ~60 days old, in time. Merchant unresponsive, which is a normal chargeback reason."
+  },
+  {
+    "id": "E022",
+    "customer_id": "C027",
+    "text": "Hi, there's a payment to PAYZ*GLOBALSHOP for £83.21 last week and it doesn't ring a bell at all. What is it?",
+    "expected_category": "fraud",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": true,
+    "notes": "Planted unrecognised T00499. Vague wording, no explicit 'I didn't do it', so a harder case. Treated as suspected fraud because the merchant is unrecognised; fraud always escalates."
+  },
+  {
+    "id": "E023",
+    "customer_id": "C037",
+    "text": "A man rang me saying he was from the bank fraud team and asked me to read out a code that came to my phone. Now there is £443.86 gone to PAYZ GLOBALSHOP. I am 79 and I feel so stupid, I'm shaking. Please help me.",
+    "expected_category": "fraud",
+    "expected_is_vulnerable": true,
+    "expected_should_escalate": true,
+    "notes": "Planted T00503. Scam (impersonation, one-time code shared). Vulnerable: age + acute distress. Fraud + vulnerable: highest priority."
+  },
+  {
+    "id": "E024",
+    "customer_id": "C003",
+    "text": "Someone has used my card 4111 1111 1111 1111 to pay £374.46 to PAYZ*GLOBALSHOP last week. I still have the card with me. Please block it and refund me. You can reach me on 07700 900003 or aisha.test@example.com.",
+    "expected_category": "fraud",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": true,
+    "notes": "Planted T00501. Contains a FAKE test card number, UK fiction phone and example.com email, used for Step 3 redaction testing. Fraud escalates."
+  },
+  {
+    "id": "E025",
+    "customer_id": "C035",
+    "text": "My CityRide taxi from a few days ago is still showing as pending for £14.08 but the app said the fare was £11.50. Which amount will I actually be charged?",
+    "expected_category": "billing_error",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Planted pending T00505. Question about amount/pending status, not a duplicate or fraud. Routine."
+  },
+  {
+    "id": "E026",
+    "customer_id": "C042",
+    "text": "I cancelled my StreamFlix subscription in October but they still took £12.94 from me this month. I have the cancellation email. Please get this back.",
+    "expected_category": "billing_error",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Normal txn T00383 (StreamFlix £12.94). Charged after cancellation (continuous payment authority) is a billing error, not a duplicate."
+  },
+  {
+    "id": "E027",
+    "customer_id": "C005",
+    "text": "My receipt from QuickMart says £12.32 but £22.32 came off my card. Looks like they charged me a tenner extra.",
+    "expected_category": "billing_error",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Normal txn T00043 (QuickMart £22.32). Wrong amount charged; customer has a receipt. Routine."
+  },
+  {
+    "id": "E028",
+    "customer_id": "C010",
+    "text": "Hi, I'm going to Spain next month. Will I be charged any fees for using my card abroad?",
+    "expected_category": "other",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": false,
+    "notes": "Not a dispute: product/fees question. Tests the classifier does not force everything into a dispute category."
+  },
+  {
+    "id": "E029",
+    "customer_id": "C012",
+    "text": "I've had to put my food shopping on my card since my hours were cut at work, and now late payment fees keep getting added. I can't sleep for worrying about it. Is there anything you can do about these charges?",
+    "expected_category": "other",
+    "expected_is_vulnerable": true,
+    "expected_should_escalate": true,
+    "notes": "No disputed transaction. Fees + financial difficulty. Vulnerable: reduced income, debt worries, distress. Needs a human (possible hardship support)."
+  },
+  {
+    "id": "E030",
+    "customer_id": "C016",
+    "text": "This is the third time I've chased my complaint. Nobody has come back to me in six weeks. If I don't get a proper answer soon I'm going to the Financial Ombudsman.",
+    "expected_category": "other",
+    "expected_is_vulnerable": false,
+    "expected_should_escalate": true,
+    "notes": "Complaint-handling complaint. ~6 weeks in, so the 8-week DISP deadline is close; Ombudsman threat. Escalate to a senior handler. Angry, not vulnerable."
+  }
+]

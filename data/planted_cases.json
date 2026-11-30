@@ -1,0 +1,255 @@
+[
+  {
+    "scenario": "duplicate_charge",
+    "customer_id": "C025",
+    "transaction_ids": [
+      "T00463",
+      "T00464"
+    ],
+    "description": "Charged twice \u00a346.82 at FitZone Gym, 39 days ago"
+  },
+  {
+    "scenario": "duplicate_charge",
+    "customer_id": "C043",
+    "transaction_ids": [
+      "T00465",
+      "T00466"
+    ],
+    "description": "Charged twice \u00a3250.24 at GadgetHub Electronics, 41 days ago"
+  },
+  {
+    "scenario": "duplicate_charge",
+    "customer_id": "C040",
+    "transaction_ids": [
+      "T00467",
+      "T00468"
+    ],
+    "description": "Charged twice \u00a337.03 at FitZone Gym, 6 days ago"
+  },
+  {
+    "scenario": "duplicate_charge",
+    "customer_id": "C004",
+    "transaction_ids": [
+      "T00469",
+      "T00470"
+    ],
+    "description": "Charged twice \u00a327.48 at FitZone Gym, 60 days ago"
+  },
+  {
+    "scenario": "duplicate_charge",
+    "customer_id": "C048",
+    "transaction_ids": [
+      "T00471",
+      "T00472"
+    ],
+    "description": "Charged twice \u00a3885.20 at HomeHaven Furniture, 8 days ago"
+  },
+  {
+    "scenario": "duplicate_charge",
+    "customer_id": "C033",
+    "transaction_ids": [
+      "T00473",
+      "T00474"
+    ],
+    "description": "Charged twice \u00a3448.29 at SkyWay Airlines, 5 days ago"
+  },
+  {
+    "scenario": "duplicate_charge",
+    "customer_id": "C022",
+    "transaction_ids": [
+      "T00475",
+      "T00476"
+    ],
+    "description": "Charged twice \u00a37.10 at Bean & Leaf Coffee, 31 days ago"
+  },
+  {
+    "scenario": "duplicate_charge",
+    "customer_id": "C020",
+    "transaction_ids": [
+      "T00477",
+      "T00478"
+    ],
+    "description": "Charged twice \u00a3377.97 at SkyWay Airlines, 13 days ago"
+  },
+  {
+    "scenario": "duplicate_charge_out_of_time",
+    "customer_id": "C024",
+    "transaction_ids": [
+      "T00479",
+      "T00480"
+    ],
+    "description": "Charged twice \u00a3373.20 at HomeHaven Furniture, 153 days ago (past 120 days)"
+  },
+  {
+    "scenario": "duplicate_charge_out_of_time",
+    "customer_id": "C006",
+    "transaction_ids": [
+      "T00481",
+      "T00482"
+    ],
+    "description": "Charged twice \u00a334.53 at PetPal Supplies, 156 days ago (past 120 days)"
+  },
+  {
+    "scenario": "duplicate_charge_out_of_time",
+    "customer_id": "C018",
+    "transaction_ids": [
+      "T00483",
+      "T00484"
+    ],
+    "description": "Charged twice \u00a3729.53 at GadgetHub Electronics, 185 days ago (past 120 days)"
+  },
+  {
+    "scenario": "refund_not_received",
+    "customer_id": "C001",
+    "transaction_ids": [
+      "T00485"
+    ],
+    "description": "Bought \u00a330.55 at Urban Threads Clothing 32 days ago; no refund on account"
+  },
+  {
+    "scenario": "refund_not_received",
+    "customer_id": "C014",
+    "transaction_ids": [
+      "T00486"
+    ],
+    "description": "Bought \u00a3466.68 at SkyWay Airlines 56 days ago; no refund on account"
+  },
+  {
+    "scenario": "refund_not_received",
+    "customer_id": "C008",
+    "transaction_ids": [
+      "T00487"
+    ],
+    "description": "Bought \u00a3135.80 at Urban Threads Clothing 39 days ago; no refund on account"
+  },
+  {
+    "scenario": "refund_not_received",
+    "customer_id": "C031",
+    "transaction_ids": [
+      "T00488"
+    ],
+    "description": "Bought \u00a333.04 at Urban Threads Clothing 38 days ago; no refund on account"
+  },
+  {
+    "scenario": "refund_not_received",
+    "customer_id": "C026",
+    "transaction_ids": [
+      "T00489"
+    ],
+    "description": "Bought \u00a369.64 at Urban Threads Clothing 70 days ago; no refund on account"
+  },
+  {
+    "scenario": "refund_not_received",
+    "customer_id": "C041",
+    "transaction_ids": [
+      "T00490"
+    ],
+    "description": "Bought \u00a345.70 at PetPal Supplies 30 days ago; no refund on account"
+  },
+  {
+    "scenario": "refund_already_processed",
+    "customer_id": "C036",
+    "transaction_ids": [
+      "T00491",
+      "T00492"
+    ],
+    "description": "\u00a343.54 at PetPal Supplies was refunded 34 days ago"
+  },
+  {
+    "scenario": "refund_already_processed",
+    "customer_id": "C002",
+    "transaction_ids": [
+      "T00493",
+      "T00494"
+    ],
+    "description": "\u00a335.10 at VoltMobile was refunded 46 days ago"
+  },
+  {
+    "scenario": "goods_not_received",
+    "customer_id": "C019",
+    "transaction_ids": [
+      "T00495"
+    ],
+    "description": "Paid \u00a3602.66 to HomeHaven Furniture 69 days ago; goods never arrived"
+  },
+  {
+    "scenario": "goods_not_received",
+    "customer_id": "C009",
+    "transaction_ids": [
+      "T00496"
+    ],
+    "description": "Paid \u00a322.92 to Urban Threads Clothing 54 days ago; goods never arrived"
+  },
+  {
+    "scenario": "goods_not_received",
+    "customer_id": "C038",
+    "transaction_ids": [
+      "T00497"
+    ],
+    "description": "Paid \u00a367.07 to PetPal Supplies 58 days ago; goods never arrived"
+  },
+  {
+    "scenario": "goods_not_received",
+    "customer_id": "C034",
+    "transaction_ids": [
+      "T00498"
+    ],
+    "description": "Paid \u00a3254.65 to GadgetHub Electronics 32 days ago; goods never arrived"
+  },
+  {
+    "scenario": "unrecognised_transaction",
+    "customer_id": "C027",
+    "transaction_ids": [
+      "T00499"
+    ],
+    "description": "\u00a383.21 to unfamiliar merchant 'PAYZ*GLOBALSHOP 8841' 4 days ago"
+  },
+  {
+    "scenario": "unrecognised_transaction",
+    "customer_id": "C044",
+    "transaction_ids": [
+      "T00500"
+    ],
+    "description": "\u00a3410.68 to unfamiliar merchant 'VLT*KAUNAS TRADE' 20 days ago"
+  },
+  {
+    "scenario": "unrecognised_transaction",
+    "customer_id": "C003",
+    "transaction_ids": [
+      "T00501"
+    ],
+    "description": "\u00a3374.46 to unfamiliar merchant 'PAYZ*GLOBALSHOP 8841' 5 days ago"
+  },
+  {
+    "scenario": "unrecognised_transaction",
+    "customer_id": "C015",
+    "transaction_ids": [
+      "T00502"
+    ],
+    "description": "\u00a3141.27 to unfamiliar merchant 'PAYZ*GLOBALSHOP 8841' 20 days ago"
+  },
+  {
+    "scenario": "unrecognised_transaction",
+    "customer_id": "C037",
+    "transaction_ids": [
+      "T00503"
+    ],
+    "description": "\u00a3443.86 to unfamiliar merchant 'PAYZ*GLOBALSHOP 8841' 2 days ago"
+  },
+  {
+    "scenario": "pending_transaction",
+    "customer_id": "C011",
+    "transaction_ids": [
+      "T00504"
+    ],
+    "description": "\u00a331.86 at PetPal Supplies still pending (1 day ago)"
+  },
+  {
+    "scenario": "pending_transaction",
+    "customer_id": "C035",
+    "transaction_ids": [
+      "T00505"
+    ],
+    "description": "\u00a314.08 at CityRide Taxis still pending (1 day ago)"
+  }
+]

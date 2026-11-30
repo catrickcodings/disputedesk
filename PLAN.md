@@ -119,7 +119,7 @@ disputedesk/
 ├── CLAUDE.md, PLAN.md, LEARNINGS.md, README.md
 ├── .env.example, .gitignore, requirements.txt, Dockerfile
 ├── .github/workflows/ci.yml
-├── data/  (policies/, complaints_eval.jsonl, disputedesk.db)
+├── data/  (policies/, complaints_eval.json, disputedesk.db)
 ├── scripts/  (generate_data.py, load_cfpb.py, ingest_policies.py)
 ├── app/  (main, config, schemas, redact, llm, classifier, rag, tools, agent, guardrails, db)
 ├── evals/run_evals.py
@@ -140,7 +140,7 @@ Check: Why `.env.example` *and* `.env`? What happens if an API key is pushed to 
 🧑‍💻 30 hand-labelled eval complaints + dispute policy markdown · 🤖 `generate_data.py`, `load_cfpb.py`.
 - 50 customers, ~500 transactions, planted cases (duplicates, missing refunds, unknown merchants).
 - ~200 CFPB credit-card complaints.
-- `complaints_eval.jsonl`: expected category, vulnerability, should_escalate, linked customer.
+- `complaints_eval.json`: expected category, vulnerability, should_escalate, linked customer.
 - `data/policies/`: 5–8 docs (dispute policy, chargeback limits, refunds, vulnerability, DISP timelines, fees).
 Check: Why label the eval set by hand?
 
