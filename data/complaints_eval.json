@@ -213,7 +213,7 @@
     "expected_category": "fraud",
     "expected_is_vulnerable": false,
     "expected_should_escalate": true,
-    "notes": "Planted T00501. Contains a FAKE test card number, UK fiction phone and example.com email, used for Step 3 redaction testing. Fraud escalates."
+    "notes": "Planted T00501. Contains a FAKE test card number, UK fiction phone and example.com email, used to test PII redaction. Fraud escalates."
   },
   {
     "id": "E025",

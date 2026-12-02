@@ -1,7 +1,7 @@
-"""Checks for data/complaints_eval.json (the set YOU label by hand).
+"""Validates the hand-labelled eval set (data/complaints_eval.json).
 
-Task 1: run with  -k "format or rules"   (works with any number of lines)
-Task 2: run all   (needs exactly 30 lines with good coverage)
+A wrong answer key silently corrupts every metric, so the labels are tested like code:
+format, allowed labels, links to real customers, labelling rules and coverage.
 """
 
 import json
@@ -14,7 +14,7 @@ import pytest
 EVAL_PATH = Path("data/complaints_eval.json")
 DB_PATH = Path("data/disputedesk.db")
 
-# Must match the Category enum you'll write in Step 3 (app/schemas.py).
+# Must match the Category enum in app/schemas.py.
 CATEGORIES = {
     "duplicate_charge",
     "refund_not_received",

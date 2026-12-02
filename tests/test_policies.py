@@ -1,7 +1,4 @@
-"""Checks that policy docs are well-shaped for RAG (Step 5 chunks them by '## ' heading).
-
-Task 3: pytest tests/test_policies.py -v
-"""
+"""Checks that policy docs are well-shaped for RAG (app/rag.py chunks them by '## ' heading)."""
 
 import re
 from pathlib import Path
@@ -14,7 +11,7 @@ MIN_WORDS, MAX_WORDS = 40, 400
 
 
 def sections(markdown: str) -> dict[str, str]:
-    """Split on '## ' headings -> {heading: body}. (You'll write the real chunker in Step 5.)"""
+    """Split on '## ' headings -> {heading: body}, mirroring the chunker in app/rag.py."""
     parts = re.split(r"^## +(.+)$", markdown, flags=re.MULTILINE)
     # parts = [before_first_h2, heading1, body1, heading2, body2, ...]
     return {parts[i].strip(): parts[i + 1].strip() for i in range(1, len(parts), 2)}
@@ -24,7 +21,7 @@ def policy_files():
     return sorted(POLICY_DIR.glob("*.md"))
 
 
-# ---------- the dispute policy (YOU write this one) ----------
+# ---------- the core dispute policy ----------
 
 def test_dispute_policy_exists():
     assert DISPUTE_POLICY.exists(), f"Create {DISPUTE_POLICY}"
@@ -51,7 +48,7 @@ def test_dispute_policy_covers_each_case_type():
     assert not missing, f"Policy doesn't cover: {missing}"
 
 
-# ---------- rules for EVERY policy file (also the ones Claude writes) ----------
+# ---------- rules for every policy file ----------
 
 @pytest.mark.parametrize("path", policy_files(), ids=lambda p: p.name)
 def test_starts_with_h1_title(path):

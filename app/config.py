@@ -14,10 +14,10 @@ class Settings(BaseSettings):
     db_path: str = "data/disputedesk.db"
     chroma_dir: str = "data/chroma"
 
-    # Safety limit from CLAUDE.md: the agent loop may run at most 5 times.
+    # Hard cap on agent iterations: bounds cost and latency, and stops runaway loops.
     max_agent_iters: int = Field(default=5, ge=1, le=5)
 
-    # Used later (Step 11 Langfuse, Step 13 API protection). Optional for now.
+    # Optional: Langfuse tracing and API key protection (both off when unset).
     langfuse_public_key: str | None = None
     langfuse_secret_key: SecretStr | None = None
     langfuse_host: str = "https://cloud.langfuse.com"

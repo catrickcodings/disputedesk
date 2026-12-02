@@ -1,4 +1,4 @@
-# Render "Blueprint": New + > Blueprint > pick this repo. Builds the Dockerfile and runs it.
+# Render "Blueprint": New + > Blueprint > pick this repo. Builds the Dockerfile and runs the API.
 services:
   - type: web
     name: disputedesk-api
@@ -9,6 +9,14 @@ services:
       - key: OPENAI_API_KEY
         sync: false          # you paste it in the Render dashboard; never stored in git
       - key: APP_API_KEY
-        generateValue: true  # Render creates a random key; copy it into the Streamlit secrets
+        generateValue: true  # Render creates a random key; copy it into Vercel as APP_API_KEY
       - key: MAX_AGENT_ITERS
         value: "5"
+      - key: TRIAGE_RATE_LIMIT
+        value: "10/minute"
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false          # optional: leave empty to turn tracing off
+      - key: LANGFUSE_SECRET_KEY
+        sync: false          # optional
+      - key: LANGFUSE_HOST
+        value: "https://cloud.langfuse.com"

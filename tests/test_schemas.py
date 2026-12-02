@@ -1,11 +1,6 @@
-"""Tests for app/schemas.py. You write the models; these tell you when each task is done.
+"""Tests for app/schemas.py: enums, validation rules and the shapes the LLM must return.
 
-Task 1:  pytest tests/test_schemas.py -k "enum or complaint" -v
-Task 2:  pytest tests/test_schemas.py -k classification -v
-Task 3:  pytest tests/test_schemas.py -k "citation or draft" -v
-Task 4:  pytest tests/test_schemas.py -k case -v
-
-Imports are inside each test so one missing model doesn't break the other tasks' tests.
+Imports are inside each test so one broken model doesn't hide failures in the others.
 """
 
 import pytest
@@ -17,7 +12,7 @@ EVAL_CATEGORIES = {
 }
 
 
-# ---------------- Task 1: enums + Complaint ----------------
+# ---------------- enums + Complaint ----------------
 
 def test_enum_category_matches_eval_set():
     from app.schemas import Category
@@ -60,7 +55,7 @@ def test_complaint_rejects_bad_text_length(bad_text):
         Complaint(customer_id="C025", text=bad_text)
 
 
-# ---------------- Task 2: Classification ----------------
+# ---------------- Classification ----------------
 
 GOOD_CLASSIFICATION = {
     "category": "duplicate_charge",
@@ -114,13 +109,13 @@ def test_classification_vulnerable_with_reason_ok():
 
 
 def test_classification_fields_have_descriptions():
-    """Descriptions are sent to the LLM in Step 4, so every field needs one."""
+    """Field descriptions are sent to the LLM as part of the JSON schema, so every field needs one."""
     from app.schemas import Classification
     missing = [n for n, f in Classification.model_fields.items() if not f.description]
     assert not missing, f"Add Field(description=...) to: {missing}"
 
 
-# ---------------- Task 3: Citation + DraftReply ----------------
+# ---------------- Citation + DraftReply ----------------
 
 def test_citation_policy_and_transaction():
     from app.schemas import Citation
@@ -158,7 +153,7 @@ def test_draft_reply_escalation_needs_a_reason():
                    should_escalate=True, escalation_reasons=[])
 
 
-# ---------------- Task 4: Case ----------------
+# ---------------- Case ----------------
 
 def _make_case(**overrides):
     from app.schemas import Case, Classification, Complaint, DraftReply

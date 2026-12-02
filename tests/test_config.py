@@ -1,4 +1,4 @@
-"""Tests for app/config.py. You write config.py; these tell you when you're done.
+"""Tests for app/config.py: settings load from env, validate, and keep secrets hidden.
 
 We pass _env_file=None so tests never read your real .env file.
 monkeypatch sets/unsets environment variables only for the duration of one test.
